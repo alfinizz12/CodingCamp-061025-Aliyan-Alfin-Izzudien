@@ -1,0 +1,74 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cosmic Apparel - Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/x-icon" href="assets/images/Cosmic Apparel Logo.png">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="poppins-regular bg-stone-100">
+    <!-- Navbar -->
+    <nav class="bg-black w-full fixed top-0 left-0 z-50 shadow-md overflow-x-auto">
+        <div class="flex items-center justify-between p-4 max-w-6xl mx-auto whitespace-nowrap">
+            <div class="text-white font-bold flex-shrink-0 mr-4">
+                <h2 class="text-lg sm:text-xl md:text-2xl">Cosmic Apparel</h2>
+            </div>
+            <ul class="flex text-white gap-4 sm:gap-6 items-center text-sm sm:text-base">
+                <li><a href="index.html" class="hover:underline">Home</a></li>
+                <li><a href="profile.html" class="hover:underline">Our Profile</a></li>
+                <li><a href="portfolio.html" class="hover:underline">Portofolio</a></li>
+                <li><a href="index.html#message" class="hover:underline">Message Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="pt-28 pb-12 text-center bg-stone-200">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">Our Portfolio</h1>
+        <p class="text-gray-700 text-lg max-w-2xl mx-auto">
+            Explore our creative collections, brand collaborations, and fashion campaigns
+            that define Cosmic Apparel’s journey.
+        </p>
+    </section>
+
+    <!-- Portfolio Grid -->
+    <section class="max-w-6xl mx-auto py-16 px-6 grid sm:grid-cols-2 md:grid-cols-3 gap-8">
+        <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:scale-105 transition">
+            <img src="assets/images/black-shirt.png" class="w-full h-64 object-contain" alt="Streetwear Collection">
+            <div class="p-4">
+                <h3 class="font-semibold text-lg mb-2">Urban Streetwear</h3>
+                <p class="text-gray-700 text-sm">A bold collection that redefines casual fashion with attitude.</p>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:scale-105 transition">
+            <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400"
+                class="w-full h-64 object-cover" alt="Vintage Series">
+            <div class="p-4">
+                <h3 class="font-semibold text-lg mb-2">Vintage Series</h3>
+                <p class="text-gray-700 text-sm">Classic silhouettes brought back with a modern twist.</p>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:scale-105 transition">
+            <img src="assets/images/green-shirt.png" class="w-full h-64 object-contain" alt="Eco Collection">
+            <div class="p-4">
+                <h3 class="font-semibold text-lg mb-2">Eco Collection</h3>
+                <p class="text-gray-700 text-sm">Sustainable fabrics, timeless design — for a better tomorrow.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="h-[100px] bg-black flex items-center justify-center">
+        <h1 class="text-white poppins-bold text-center text-sm sm:text-base">
+            © 2025 Cosmic Apparel — Designed by Aliyan Alfin Izzudien
+        </h1>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
