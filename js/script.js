@@ -1,3 +1,4 @@
+// Ganti warna baju
 const shirtDisplay = document.querySelector('.shirt-display');
 
 const shirtColors = {
@@ -13,7 +14,6 @@ const options = document.querySelectorAll('[class^="option-"]');
 options.forEach(option => {
     option.addEventListener('click', () => {
         const color = option.classList[0].split('-')[1];
-
         shirtDisplay.src = shirtColors[color];
         options.forEach(opt => opt.classList.remove('ring-4', 'ring-white', 'scale-110'));
         option.classList.add('ring-4', 'ring-white', 'scale-110');
@@ -21,48 +21,107 @@ options.forEach(option => {
 });
 
 
-// fungsi ganti nama pengguna
+// Name input
 const nameInput = document.getElementById('nameInput');
 const setNameBtn = document.getElementById('setNameBtn');
 const greeting = document.getElementById('greeting');
 
-setNameBtn.addEventListener('click', () => {
-    const userName = nameInput.value.trim();
+if (setNameBtn) {
+    setNameBtn.addEventListener('click', () => {
+        const userName = nameInput.value.trim();
+        if (userName !== "") {
+            greeting.textContent = `Hi, ${userName}, Welcome to website!`;
+        } else {
+            greeting.textContent = "Hi, Guest, Welcome to website!";
+        }
+    });
 
-    if (userName !== "") {
-        greeting.textContent = `Hi, ${userName}, Welcome to website!`;
-    } else {
-        greeting.textContent = "Hi, Guest, Welcome to website!";
-    }
-});
-
-nameInput.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') {
-        setNameBtn.click();
-    }
-});
+    nameInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            setNameBtn.click();
+        }
+    });
+}
 
 
+// Form Validation
 const form = document.getElementById('messageForm');
 const output = document.getElementById('output');
 
-form.addEventListener('submit', (e) => {
-    e.preventDefault();
+if (form) {
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
 
-    const name = document.getElementById('name').value;
-    const dob = document.getElementById('dob').value;
-    const gender = document.querySelector('input[name="gender"]:checked')?.value;
-    const message = document.getElementById('messageInput').value;
-    const currentTime = new Date().toString();
+        document.querySelectorAll('.error-message').forEach(el => el.remove());
 
-    output.innerHTML = `
-      <p><strong>Current time:</strong> ${currentTime}</p>
-      <p><strong>Nama:</strong> ${name}</p>
-      <p><strong>Tanggal Lahir:</strong> ${dob}</p>
-      <p><strong>Jenis Kelamin:</strong> ${gender}</p>
-      <p><strong>Pesan:</strong> ${message}</p>
-    `;
-});
+        let isValid = true;
+
+        const name = document.getElementById('name');
+        const dob = document.getElementById('dob');
+        const gender = document.querySelector('input[name="gender"]:checked');
+        const messageInput = document.getElementById('messageInput');
+
+        function showError(input, message) {
+            const error = document.createElement('p');
+            error.className = 'error-message text-red-500 text-sm mt-1';
+            error.textContent = message;
+            input.closest('div').appendChild(error);
+            isValid = false;
+        }
+
+        if (name.value.trim() === "") {
+            showError(name, "Nama tidak boleh kosong.");
+        } else if (name.value.length < 3) {
+            showError(name, "Nama minimal 3 karakter.");
+        }
 
 
+        if (dob.value === "") {
+            showError(dob, "Tanggal lahir wajib diisi.");
+        } else {
+            const birthDate = new Date(dob.value);
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const m = today.getMonth() - birthDate.getMonth();
 
+            // Jika bulan belum lewat atau tanggal belum lewat, kurangi 1 tahun
+            if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+
+            if (age < 10) {
+                showError(dob, "Umur minimal harus 10 tahun.");
+            }
+        }
+
+        const genderContainer = document.querySelector('input[name="gender"]').closest('div');
+        if (!gender) {
+            const error = document.createElement('p');
+            error.className = 'error-message text-red-500 text-sm mt-1';
+            error.textContent = 'Pilih jenis kelamin.';
+            genderContainer.appendChild(error);
+            isValid = false;
+        }
+
+        if (messageInput.value.trim() === "") {
+            showError(messageInput, "Pesan tidak boleh kosong.");
+        } else if (messageInput.value.length < 10) {
+            showError(messageInput, "Pesan minimal 10 karakter.");
+        }
+
+        if (isValid) {
+            const currentTime = new Date().toLocaleString();
+
+            output.innerHTML = `
+                <h3 class="font-semibold mb-3">Data Anda:</h3>
+                <p><strong>Waktu:</strong> ${currentTime}</p>
+                <p><strong>Nama:</strong> ${name.value}</p>
+                <p><strong>Tanggal Lahir:</strong> ${dob.value}</p>
+                <p><strong>Jenis Kelamin:</strong> ${gender.value}</p>
+                <p><strong>Pesan:</strong> ${messageInput.value}</p>
+            `;
+
+            form.reset();
+        }
+    });
+}
