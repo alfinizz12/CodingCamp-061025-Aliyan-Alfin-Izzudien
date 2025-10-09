@@ -43,7 +43,6 @@ if (setNameBtn) {
     });
 }
 
-
 // Form Validation
 const form = document.getElementById('messageForm');
 const output = document.getElementById('output');
@@ -58,6 +57,7 @@ if (form) {
 
         const name = document.getElementById('name');
         const dob = document.getElementById('dob');
+        const phone = document.getElementById('phone');
         const gender = document.querySelector('input[name="gender"]:checked');
         const messageInput = document.getElementById('messageInput');
 
@@ -73,8 +73,9 @@ if (form) {
             showError(name, "Nama tidak boleh kosong.");
         } else if (name.value.length < 3) {
             showError(name, "Nama minimal 3 karakter.");
+        } else if (/\d/.test(name.value)) {
+            showError(name, "Nama tidak boleh mengandung angka.");
         }
-
 
         if (dob.value === "") {
             showError(dob, "Tanggal lahir wajib diisi.");
@@ -84,7 +85,6 @@ if (form) {
             let age = today.getFullYear() - birthDate.getFullYear();
             const m = today.getMonth() - birthDate.getMonth();
 
-            // Jika bulan belum lewat atau tanggal belum lewat, kurangi 1 tahun
             if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
                 age--;
             }
@@ -92,6 +92,15 @@ if (form) {
             if (age < 10) {
                 showError(dob, "Umur minimal harus 10 tahun.");
             }
+        }
+
+
+        if (phone.value.trim() === "") {
+            showError(phone, "Nomor handphone wajib diisi.");
+        } else if (!/^\d+$/.test(phone.value)) {
+            showError(phone, "Nomor handphone hanya boleh berisi angka.");
+        } else if (phone.value.length < 10 || phone.value.length > 13) {
+            showError(phone, "Nomor handphone harus 10–13 digit.");
         }
 
         const genderContainer = document.querySelector('input[name="gender"]').closest('div');
@@ -117,6 +126,7 @@ if (form) {
                 <p><strong>Waktu:</strong> ${currentTime}</p>
                 <p><strong>Nama:</strong> ${name.value}</p>
                 <p><strong>Tanggal Lahir:</strong> ${dob.value}</p>
+                <p><strong>Nomor HP:</strong> ${phone.value}</p>
                 <p><strong>Jenis Kelamin:</strong> ${gender.value}</p>
                 <p><strong>Pesan:</strong> ${messageInput.value}</p>
             `;
@@ -125,3 +135,4 @@ if (form) {
         }
     });
 }
+

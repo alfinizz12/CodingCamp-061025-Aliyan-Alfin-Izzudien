@@ -153,7 +153,8 @@
     <section class="bg-white py-16 px-5 md:px-10" data-aos="fade-up">
         <div class="max-w-6xl mx-auto">
             <h2 id="message" class="font-bold text-3xl md:text-4xl mb-10 text-gray-800 text-center">
-                Message Us</h2>
+                Message Us
+            </h2>
 
             <div class="flex flex-col md:flex-row justify-between gap-10">
                 <form id="messageForm" class="w-full md:w-1/2 space-y-5">
@@ -163,12 +164,22 @@
                             class="w-full border border-gray-400 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
                             placeholder="Nama" required>
                     </div>
+
                     <div>
                         <label for="dob" class="block font-medium mb-1">Tanggal Lahir:</label>
                         <input type="date" id="dob"
                             class="w-full border border-gray-400 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
                             required>
                     </div>
+
+                    <!-- 🔹 Tambahan input nomor HP -->
+                    <div>
+                        <label for="phone" class="block font-medium mb-1">Nomor Handphone:</label>
+                        <input type="text" id="phone"
+                            class="w-full border border-gray-400 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
+                            placeholder="08xxxxxxxxxx" required>
+                    </div>
+
                     <div>
                         <label class="block font-medium mb-1">Jenis Kelamin:</label>
                         <div class="flex items-center gap-4">
@@ -182,12 +193,14 @@
                             </label>
                         </div>
                     </div>
+
                     <div>
                         <label for="messageInput" class="block font-medium mb-1">Pesan:</label>
                         <textarea id="messageInput" rows="4"
                             class="w-full border border-gray-400 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
                             placeholder="Pesan" required></textarea>
                     </div>
+
                     <button type="submit"
                         class="w-full bg-black text-white py-2 rounded-md hover:bg-gray-800 transition-all">Submit</button>
                 </form>
@@ -199,6 +212,7 @@
             </div>
         </div>
     </section>
+
 
     <footer class="h-[100px] bg-black flex items-center justify-center md:justify-end pr-5 md:pr-10">
         <h1 class="text-white poppins-bold text-center md:text-right text-sm sm:text-base">
@@ -217,7 +231,7 @@
             offset: 100,
         });
     </script>
-    
+
     <script src="js/script.js"></script>
 </body>
 
