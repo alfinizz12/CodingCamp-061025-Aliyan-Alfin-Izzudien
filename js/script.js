@@ -46,13 +46,18 @@ if (setNameBtn) {
 // Form Validation
 const form = document.getElementById('messageForm');
 const output = document.getElementById('output');
+const nameField = document.getElementById('name');
+
+if (nameField) {
+    nameField.addEventListener('input', (e) => {
+        e.target.value = e.target.value.replace(/[^a-zA-Z\s]/g, '');
+    });
+}
 
 if (form) {
     form.addEventListener('submit', (e) => {
         e.preventDefault();
-
         document.querySelectorAll('.error-message').forEach(el => el.remove());
-
         let isValid = true;
 
         const name = document.getElementById('name');
@@ -73,8 +78,8 @@ if (form) {
             showError(name, "Nama tidak boleh kosong.");
         } else if (name.value.length < 3) {
             showError(name, "Nama minimal 3 karakter.");
-        } else if (/\d/.test(name.value)) {
-            showError(name, "Nama tidak boleh mengandung angka.");
+        } else if (!/^[A-Za-z\s]+$/.test(name.value)) {
+            showError(name, "Nama hanya boleh berisi huruf dan spasi.");
         }
 
         if (dob.value === "") {
@@ -84,16 +89,13 @@ if (form) {
             const today = new Date();
             let age = today.getFullYear() - birthDate.getFullYear();
             const m = today.getMonth() - birthDate.getMonth();
-
             if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
                 age--;
             }
-
             if (age < 10) {
                 showError(dob, "Umur minimal harus 10 tahun.");
             }
         }
-
 
         if (phone.value.trim() === "") {
             showError(phone, "Nomor handphone wajib diisi.");
@@ -120,7 +122,6 @@ if (form) {
 
         if (isValid) {
             const currentTime = new Date().toLocaleString();
-
             output.innerHTML = `
                 <h3 class="font-semibold mb-3">Data Anda:</h3>
                 <p><strong>Waktu:</strong> ${currentTime}</p>
@@ -130,9 +131,9 @@ if (form) {
                 <p><strong>Jenis Kelamin:</strong> ${gender.value}</p>
                 <p><strong>Pesan:</strong> ${messageInput.value}</p>
             `;
-
             form.reset();
         }
     });
 }
+
 
